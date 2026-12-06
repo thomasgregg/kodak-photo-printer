@@ -94,10 +94,15 @@ The integration checks the advertisement cache every 15 seconds. When the printe
 
 | What you notice | What it means |
 |---|---|
-| Counters appear immediately after restarting HA, but operating state and fault detection show **Unavailable** | HA restored the last confirmed counters from disk. Live indicators wait for a fresh status read. |
 | **Print pass** or **Current copy** has no value while the printer is idle | Those fields apply during a busy operation. A short job can also fall between polls. |
 | Counters changed but last-job details are missing | The statistics header was readable, but the latest job slot could not be identified reliably. |
 | The app cannot connect, or HA stops updating | Allow the other client to disconnect. Check printer power, proxy range and active-connection support. An advertisement gap alone cannot identify its cause. |
+
+### What returns after a restart?
+
+**Print counters, last-job details, hardware diagnostics and Last printer reading** come back from the saved snapshot. **Operating state, Fault detected and the other live status fields** wait for the first successful Bluetooth status read. This matters when the Kodak app is connected: an earlier **Idle** or **OK** reading could already be out of date.
+
+Signal strength and last advertisement come from Bluetooth advertisements. The two event entities can show their previous event timestamp after restart. [See the restart behavior for every entity group](docs/entities.md#what-returns-after-a-restart).
 
 ## Documentation and support
 

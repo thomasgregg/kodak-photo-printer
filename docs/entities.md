@@ -6,6 +6,17 @@ The PD460 creates **78 sensors, one binary sensor and two event entities**. Four
 
 To enable an optional reading, open the printer under **Settings → Devices & services**, expand its disabled entities, select the entity and enable it in its settings. All entities use the same Bluetooth poll. Enabling another field adds no separate printer connection.
 
+## What returns after a restart?
+
+| Source after Home Assistant starts | Entities | What the displayed value means |
+|---|---|---|
+| Saved printer snapshot | All [printer counters](#printer-counters), [most recent job fields](#most-recent-job), [hardware diagnostics](#hardware-diagnostics), and **Last printer reading** | The last confirmed value appears as soon as the integration loads its snapshot, even with the printer off. Fields with no saved value remain unknown. **Last printer reading** dates the last successful status read; statistics may be older if their read failed. |
+| First successful Bluetooth status read | **Fault detected** and every [live printer status sensor](#live-printer-status), including **Operating state**, **Print pass**, **Current copy**, and the raw power and temperature fields | These start unavailable. HA retains the previous status packet internally for comparison, but requires fresh data before showing current conditions. A pass or copy may still be unknown while idle. |
+| Recent Bluetooth advertisement | **Last advertisement** and **Bluetooth signal strength** | These come from the Bluetooth advertisement cache during the current session. A printer connection is unnecessary. Until HA sees a recent advertisement, the timestamp is unknown and signal strength is unavailable. |
+| Home Assistant event history | **Print activity** and **Fault change** | HA can restore the previous event’s timestamp, type and attributes. Restarting alone does not generate an event. New activity requires a qualifying counter increase or fault transition observed on a later read. |
+
+If the Kodak app holds the connection during startup, saved counters and job details remain readable. Seeing an advertisement alone cannot bring **Fault detected** or **Operating state** back online.
+
 ## Fault indicator and events
 
 | Entity | Default | Meaning |
