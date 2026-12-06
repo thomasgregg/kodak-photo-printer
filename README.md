@@ -1,7 +1,7 @@
 <div align="center">
   <img src="custom_components/kodak_photo_printer/brand/icon@2x.png" width="104" height="104" alt="Blue Kodak photo printer dock with a phone and an emerging print">
   <h1>Kodak Photo Printer for Home Assistant</h1>
-  <p>Print from the Kodak app. See what happened in Home Assistant.</p>
+  <p>Local Bluetooth monitoring for the Kodak Dock Plus PD460.</p>
 </div>
 
 [![Latest release](https://img.shields.io/github/v/release/thomasgregg/kodak-photo-printer)](https://github.com/thomasgregg/kodak-photo-printer/releases/latest)
@@ -9,7 +9,7 @@
 [![Release downloads](https://img.shields.io/github/downloads/thomasgregg/kodak-photo-printer/total)](https://thomasgregg.github.io/hacs-downloads/?project=kodak-photo-printer#top)
 [![License MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-Monitor a **Kodak Dock Plus PD460** through a local Bluetooth adapter or an active ESPHome Bluetooth proxy. See how many prints succeeded, catch a reported paper or ribbon fault, and compare the time spent transferring a photo with the time the printer spent producing it. Monitoring runs locally. The Kodak app handles photo selection and printing.
+I built this Home Assistant integration to monitor the **Kodak Dock Plus PD460** through a local Bluetooth adapter or an active ESPHome Bluetooth proxy. See how many prints succeeded, catch a reported paper or ribbon fault, and compare the time spent transferring a photo with the time the printer spent producing it. Monitoring runs locally. The Kodak app handles photo selection and printing.
 
 [![Open in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=thomasgregg&repository=kodak-photo-printer&category=integration)
 
