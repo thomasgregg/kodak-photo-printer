@@ -2,10 +2,12 @@
 
 Monitor a Kodak Dock Plus PD460 using a local Bluetooth adapter or an active ESPHome Bluetooth proxy. Tested with printer firmware 26.26 and Home Assistant Core 2026.12.0. The official Kodak app starts prints.
 
+[![Open in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=thomasgregg&repository=kodak-photo-printer&category=integration)
+
 ## Setup and settings
 
 1. Place the printer in range of an adapter that can make Bluetooth connections. Power it on and disconnect the Kodak app.
-2. Install the supplied custom component under <code>custom_components/kodak_photo_printer</code> in your HA configuration directory. Restart Core after installing or replacing Python files.
+2. Open the Marketplace link above and download **Kodak Photo Printer**. Restart Home Assistant Core. For a manual installation, extract the release asset `kodak_photo_printer.zip` into `custom_components/kodak_photo_printer/` in your HA configuration directory.
 3. Open **Settings → Devices & services** and confirm the discovered Kodak printer. For manual discovery, choose **Add integration → Kodak Photo Printer**. Confirmation reads the printer's model before adding it.
 4. To change polling, open the printer's integration entry and choose **Configure**. Enter a whole number from 1 to 60 minutes. The default is 5. Changes apply to the next scheduling check.
 

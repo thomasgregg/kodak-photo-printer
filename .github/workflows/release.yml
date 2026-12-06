@@ -1,0 +1,23 @@
+name: Package integration
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Package the integration and upload the Marketplace asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -eu
+          domain=kodak_photo_printer
+          test "${RELEASE_TAG#v}" = "$(jq -r .version custom_components/$domain/manifest.json)"
+          git archive -o "$RUNNER_TEMP/$domain.zip" "HEAD:custom_components/$domain"
+          gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/$domain.zip" --clobber
