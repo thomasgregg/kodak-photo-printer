@@ -7,6 +7,7 @@
       "connectable": true
     }
   ],
+  "categories": ["computers_network.printers"],
   "codeowners": [
     "@thomasgregg"
   ],
