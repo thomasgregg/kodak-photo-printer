@@ -17,6 +17,8 @@ I built this Home Assistant integration to monitor the **Kodak Dock Plus PD460**
 
 ## What you see on the device page
 
+![Home Assistant Sensors and Activity panels for a Kodak PD460 showing Idle, four successful prints, and zero failed prints](docs/images/device-page.png)
+
 | Question | Where to look | When it updates |
 |---|---|---|
 | Is the printer idle, busy, or reporting a problem? | **Operating state**, **Fault detected**, **Last printer reading** | On a successful status read |
