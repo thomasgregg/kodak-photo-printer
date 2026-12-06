@@ -48,7 +48,7 @@ For example, one recorded print increased **Successful prints** and **Bluetooth 
 1. Open the **Marketplace** button above, select your Home Assistant instance and download **Kodak Photo Printer**. If your instance has no Marketplace, use the manual instructions below.
 2. **Restart Home Assistant Core** to load the custom integration.
 3. Power on the printer, place it within reach of the adapter or proxy, and disconnect the Kodak app for the initial setup.
-4. Open **Settings → Devices & services** and confirm the discovered printer. Alternatively, select **Add integration → Kodak Photo Printer** and choose its advertised name. Both paths verify the model over Bluetooth.
+4. Open **Settings → Devices & services**. When HA receives a connectable advertisement named `Kodak Instant-…`, it offers the printer under **Discovered**. Select **Configure** and confirm. HA connects briefly, reads status and identity, and checks for model **PD460** before creating the device. Alternatively, choose **Add integration → Kodak Photo Printer** and select a printer HA has already seen. You do not need to enter its MAC address or pair it in the host operating system.
 5. Open the new device. A recent **Last printer reading**, plus **Idle** or **Busy** under **Operating state**, confirms a successful status read.
 
 <details>
@@ -57,6 +57,34 @@ For example, one recorded print increased **Successful prints** and **Bluetooth 
 Download <code>kodak_photo_printer.zip</code> from the <a href="https://github.com/thomasgregg/kodak-photo-printer/releases/latest">latest release</a>. Extract its contents into <code>custom_components/kodak_photo_printer/</code> inside your Home Assistant configuration directory. Check that <code>manifest.json</code> sits directly inside that folder. Continue at step 2 above. To update a manual installation, replace the integration files with the new release and restart Core.
 
 </details>
+
+## Using an ESPHome Bluetooth proxy
+
+The PD460 was monitored successfully through an active ESPHome proxy. Place a Bluetooth-capable ESP32 within range of the printer and connect it to your network over Wi-Fi or Ethernet. Home Assistant can run in another room or on a server without a Bluetooth adapter. The ESP32 hears the printer’s advertisements and opens a brief Bluetooth connection when HA requests a reading. The printer itself needs no network configuration.
+
+**Already using an ESPHome proxy?** If the node is online in HA’s **ESPHome** integration and supports active Bluetooth connections, power on the printer, disconnect the Kodak app, and follow the discovery step above. HA chooses an available connection source automatically. There is no printer address, proxy address, or Kodak component to add to the ESPHome YAML.
+
+For an existing BLE-capable ESP32 node, these are the relevant ESPHome settings. Merge them with the node’s existing board and network configuration. Keep any existing native API encryption settings under its single `api:` block.
+
+```yaml
+api:
+
+esp32_ble_tracker:
+
+bluetooth_proxy:
+  active: true
+```
+
+| Requirement | How to check it |
+|---|---|
+| Network connection to HA | Add the node under **Settings → Devices & services → ESPHome** and confirm it is online. If you changed the YAML, install the updated firmware on the node. |
+| Active GATT connections | Set `bluetooth_proxy.active` to `true`. This is the current ESP32 default. Tracker **active scanning** is a separate setting that requests extra advertisement data. Keep the default scan settings for initial discovery. |
+| A free connection slot | One slot must be free during setup and each poll. ESPHome’s ESP32 default is three. The printer releases its slot after each read, so it does not need a dedicated proxy. |
+| Printer within Bluetooth range and available | Open the [Bluetooth Advertisement Monitor](https://my.home-assistant.io/redirect/bluetooth_advertisement_monitor/) and look for `Kodak Instant-…`. If it is missing, check proxy placement, printer power and the phone connection. If it appears but setup fails, check active connections and free slots. |
+
+**Verify the whole path:** Confirm discovery, open the printer device and check that **Last printer reading** advances and **Operating state** has a value. Seeing an advertisement proves reception; a fresh printer reading also confirms a successful connection. The phone can still occupy the printer’s connection even when the ESP32 has free slots.
+
+[ESPHome Bluetooth proxy configuration](https://esphome.io/components/bluetooth_proxy/) · [Home Assistant ESPHome setup](https://www.home-assistant.io/integrations/esphome/)
 
 ## Polling and availability
 
