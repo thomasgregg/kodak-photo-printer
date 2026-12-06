@@ -1,0 +1,313 @@
+{
+  "title": "Kodak Photo Printer",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Choose a printer",
+        "data": {
+          "address": "Printer"
+        }
+      },
+      "confirm": {
+        "title": "Add Kodak printer",
+        "description": "Monitor {name} via Bluetooth?"
+      }
+    },
+    "abort": {
+      "already_configured": "This printer is already configured.",
+      "no_devices_found": "No available Kodak printers. Power on the printer and disconnect the Kodak app.",
+      "unsupported_model": "This integration supports the Kodak Dock Plus PD460."
+    },
+    "error": {
+      "cannot_connect": "Could not read the printer. Turn it on, disconnect the Kodak app, and try again."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status_operation": {
+        "name": "Operating state",
+        "state": {
+          "idle": "Idle",
+          "busy": "Busy"
+        }
+      },
+      "status_print_pass": {
+        "name": "Print pass",
+        "state": {
+          "yellow": "Yellow",
+          "magenta": "Magenta",
+          "cyan": "Cyan",
+          "protective_coat": "Protective coat"
+        }
+      },
+      "job_print_source": {
+        "name": "Last print source",
+        "state": {
+          "bluetooth": "Bluetooth",
+          "unrecognized": "Unrecognized"
+        }
+      },
+      "monitor_last_read": {
+        "name": "Last printer reading"
+      },
+      "monitor_last_advertisement": {
+        "name": "Last advertisement"
+      },
+      "monitor_rssi": {
+        "name": "Bluetooth signal strength"
+      },
+      "status_temperature_raw": {
+        "name": "Printer temperature (raw)"
+      },
+      "status_power_value_raw": {
+        "name": "Power value (raw)"
+      },
+      "status_power_flag_raw": {
+        "name": "Power flags (raw)"
+      },
+      "status_current_copy": {
+        "name": "Current copy"
+      },
+      "status_job_copy_total": {
+        "name": "Copies in job"
+      },
+      "status_media_code_raw": {
+        "name": "Media code"
+      },
+      "status_model_code": {
+        "name": "Model code"
+      },
+      "status_model_variant_raw": {
+        "name": "Model variant"
+      },
+      "status_camera_esp_version_raw": {
+        "name": "Camera ESP version"
+      },
+      "counters_power_on": {
+        "name": "Power cycles"
+      },
+      "counters_prints": {
+        "name": "Total prints"
+      },
+      "counters_yellow_search": {
+        "name": "Yellow ribbon searches"
+      },
+      "counters_pickups": {
+        "name": "Paper pickups"
+      },
+      "counters_magenta_search": {
+        "name": "Magenta ribbon searches"
+      },
+      "counters_cyan_search": {
+        "name": "Cyan ribbon searches"
+      },
+      "counters_overcoat_search": {
+        "name": "Protective coat ribbon searches"
+      },
+      "counters_success": {
+        "name": "Successful prints"
+      },
+      "counters_fail": {
+        "name": "Failed prints"
+      },
+      "counters_yellow_fail": {
+        "name": "Yellow pass failures"
+      },
+      "counters_magenta_fail": {
+        "name": "Magenta pass failures"
+      },
+      "counters_cyan_fail": {
+        "name": "Cyan pass failures"
+      },
+      "counters_overcoat_fail": {
+        "name": "Protective coat pass failures"
+      },
+      "counters_pickup_fail": {
+        "name": "Paper pickup failures"
+      },
+      "counters_pickup_retry": {
+        "name": "Paper pickup retries"
+      },
+      "counters_yellow_retry": {
+        "name": "Yellow pass retries"
+      },
+      "counters_paper_sensor_on": {
+        "name": "Paper sensor activations (counter)"
+      },
+      "counters_disconnect_preheating": {
+        "name": "Disconnections during preheating"
+      },
+      "counters_cartridge_removed_after_pickup": {
+        "name": "Cartridge removals after pickup"
+      },
+      "counters_battery_low": {
+        "name": "Low-battery occurrences"
+      },
+      "counters_power_off_button": {
+        "name": "Power-button shutdowns"
+      },
+      "counters_power_off_auto": {
+        "name": "Automatic shutdowns"
+      },
+      "counters_firmware_updates": {
+        "name": "Printer firmware updates"
+      },
+      "counters_firmware_update_fail": {
+        "name": "Printer firmware update failures"
+      },
+      "counters_camera_updates": {
+        "name": "Camera firmware updates"
+      },
+      "counters_camera_update_fail": {
+        "name": "Camera firmware update failures"
+      },
+      "counters_bluetooth_prints": {
+        "name": "Bluetooth prints"
+      },
+      "counters_camera_prints": {
+        "name": "Camera prints"
+      },
+      "counters_usb_prints": {
+        "name": "USB prints"
+      },
+      "info_paper_adjust": {
+        "name": "Paper feed adjustment (raw)"
+      },
+      "info_tph_resistance": {
+        "name": "Printhead resistance (raw)"
+      },
+      "info_engine_mode_stepper": {
+        "name": "Stepper motor mode (raw)"
+      },
+      "info_engine_tph_type": {
+        "name": "Printhead type (raw)"
+      },
+      "info_subtype": {
+        "name": "Hardware subtype (raw)"
+      },
+      "job_jpg_size": {
+        "name": "Last image size"
+      },
+      "job_ribbon_type": {
+        "name": "Last ribbon type code"
+      },
+      "job_status": {
+        "name": "Last job result code"
+      },
+      "job_start_battery": {
+        "name": "Last job start battery (raw)"
+      },
+      "job_start_temperature": {
+        "name": "Last job start temperature (raw)"
+      },
+      "job_start_rs": {
+        "name": "Last job RS reading (raw)"
+      },
+      "job_start_ps": {
+        "name": "Last job PS reading (raw)"
+      },
+      "job_transfer_time": {
+        "name": "Last image transfer duration"
+      },
+      "job_preheat_time": {
+        "name": "Last preheating duration"
+      },
+      "job_yellow_search_time": {
+        "name": "Last yellow ribbon search duration"
+      },
+      "job_pickup_time": {
+        "name": "Last paper pickup duration"
+      },
+      "job_eject_time": {
+        "name": "Last paper ejection duration"
+      },
+      "job_print_time": {
+        "name": "Last mechanical print duration"
+      },
+      "job_fw_major": {
+        "name": "Last job firmware major version"
+      },
+      "job_fw_minor": {
+        "name": "Last job firmware minor version"
+      },
+      "job_camera_version": {
+        "name": "Last job camera firmware version"
+      },
+      "job_component_print_time_1": {
+        "name": "Last yellow pass duration"
+      },
+      "job_component_print_time_2": {
+        "name": "Last magenta pass duration"
+      },
+      "job_component_print_time_3": {
+        "name": "Last cyan pass duration"
+      },
+      "job_component_print_time_4": {
+        "name": "Last protective coat pass duration"
+      },
+      "job_component_back_time_1": {
+        "name": "Last paper return 1 duration"
+      },
+      "job_component_back_time_2": {
+        "name": "Last paper return 2 duration"
+      },
+      "job_component_back_time_3": {
+        "name": "Last paper return 3 duration"
+      },
+      "job_ribbon_search_time_1": {
+        "name": "Last ribbon search 1 duration"
+      },
+      "job_ribbon_search_time_2": {
+        "name": "Last ribbon search 2 duration"
+      },
+      "job_ribbon_search_time_3": {
+        "name": "Last ribbon search 3 duration"
+      },
+      "job_adjust_time_1": {
+        "name": "Last adjustment 1 duration"
+      },
+      "job_adjust_time_2": {
+        "name": "Last adjustment 2 duration"
+      },
+      "job_adjust_time_3": {
+        "name": "Last adjustment 3 duration"
+      }
+    },
+    "binary_sensor": {
+      "problem": {
+        "name": "Fault detected"
+      }
+    },
+    "event": {
+      "print_activity": {
+        "name": "Print activity",
+        "event_types": {
+          "prints_detected": "Prints detected"
+        }
+      },
+      "fault_change": {
+        "name": "Fault change",
+        "event_types": {
+          "fault_reported": "Fault reported",
+          "fault_cleared": "Fault cleared"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Printer settings",
+        "data": {
+          "poll_interval_minutes": "Polling interval (minutes)"
+        },
+        "data_description": {
+          "poll_interval_minutes": "How often to read the printer while it is available."
+        }
+      }
+    },
+    "error": {
+      "invalid_interval": "Enter a whole number from 1 to 60."
+    }
+  }
+}

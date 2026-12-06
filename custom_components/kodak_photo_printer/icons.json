@@ -1,0 +1,30 @@
+{
+  "entity": {
+    "sensor": {
+      "status_operation": {
+        "default": "mdi:printer",
+        "state": {
+          "busy": "mdi:printer-outline",
+          "idle": "mdi:printer"
+        }
+      },
+      "counters_bluetooth_prints": {
+        "default": "mdi:bluetooth"
+      },
+      "counters_usb_prints": {
+        "default": "mdi:usb"
+      },
+      "job_print_source": {
+        "default": "mdi:connection"
+      }
+    },
+    "event": {
+      "print_activity": {
+        "default": "mdi:printer"
+      },
+      "fault_change": {
+        "default": "mdi:alert-circle-outline"
+      }
+    }
+  }
+}

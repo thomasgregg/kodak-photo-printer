@@ -1,0 +1,20 @@
+{
+  "domain": "kodak_photo_printer",
+  "name": "Kodak Photo Printer",
+  "version": "0.1.5",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth"
+  ],
+  "bluetooth": [
+    {
+      "local_name": "Kodak Instant-*",
+      "connectable": true
+    }
+  ],
+  "documentation": "https://kodakphotoprinter.com/products/kodak-dock-plus-best-photo-printer",
+  "iot_class": "local_polling",
+  "integration_type": "device",
+  "requirements": []
+}
