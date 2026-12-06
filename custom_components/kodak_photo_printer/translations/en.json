@@ -281,15 +281,23 @@
     "event": {
       "print_activity": {
         "name": "Print activity",
-        "event_types": {
-          "prints_detected": "Prints detected"
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "prints_detected": "Prints detected"
+            }
+          }
         }
       },
       "fault_change": {
         "name": "Fault change",
-        "event_types": {
-          "fault_reported": "Fault reported",
-          "fault_cleared": "Fault cleared"
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fault_reported": "Fault reported",
+              "fault_cleared": "Fault cleared"
+            }
+          }
         }
       }
     }
