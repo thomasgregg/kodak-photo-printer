@@ -17,6 +17,14 @@ HA looks for a connectable Bluetooth Low Energy advertisement with a local name 
 
 One poll shares a single GATT session. Connection establishment has a 12-second timeout and one attempt per session. Individual characteristic reads have a five-second timeout; disconnect has a four-second bound. HA issues reads only. All offsets below are **zero-based** and ranges include both ends. Multibyte values use the byte order given for that field.
 
+## Monitoring during an app connection
+
+There are two distinct observations in this protocol. A connectable advertisement lets a receiver discover the printer. Reading operation, pass and fault requires a successful read of the **status characteristic**. The proxy performs that read as its own Bluetooth client; it has no access to the Kodak app’s session. The tested printer offered no usable concurrent status read or status broadcast while the app held the connection. These findings describe the PD460 on firmware 26.26. They do not establish whether the restriction comes from the radio hardware or the printer firmware.
+
+The undocked baseline returned status, statistics and identity. With the phone docked and connected in the app, a separate Mac scan timed out at discovery. During the longer docked-print capture, the monitor logged **133 scan timeouts**. All **15 successful status samples** later in the capture reported operation 0 (idle). A print completed, but the monitor saw no busy sample or color pass. Docking with Bluetooth disabled also left the app disconnected in this test.
+
+After reconnection, the **status** characteristic describes the printer at read time. The **statistics** characteristic can reveal that a job completed during the gap. If a paper jam occurred and cleared entirely during that gap, a later idle, fault-free status cannot establish when it happened or that it happened at all. The job ring and cumulative counters do not provide a timestamped history of live fault transitions.
+
 ## Status packet
 
 | Byte(s) | Field | Interpretation |

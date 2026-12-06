@@ -27,9 +27,17 @@ Monitor a **Kodak Dock Plus PD460** through a local Bluetooth adapter or an acti
 
 The default device page has **11 sensors, one fault indicator and two events**. Enable optional entities for individual color-pass timings, pickup retries, service counters, or raw hardware readings. The [entity reference](docs/entities.md) covers all 81 entities, their defaults, and what each value means.
 
-### What happens while the Kodak app is printing?
+### What happens while the Kodak app is connected?
 
-On the tested PD460, the phone and Home Assistant share a single Bluetooth connection. While the app holds it, HA can miss the entire print, including any temporary fault. Docking the phone still required Bluetooth in testing. Once the printer advertises again, HA reconnects and reads the counters and job history. Several completed prints can arrive as one activity event.
+**The connection matters even before you press Print.** On the tested PD460 (firmware 26.26), a second Bluetooth client could not read the printer while the Kodak app held the connection. The printer exposes its status through a Bluetooth service that HA must connect to and read. Its discovery advertisements supplied no usable operating state, print progress or fault code in our tests. A Mac adapter and an ESPHome proxy both need their own connection to get those values. Polling faster cannot free the phone’s connection.
+
+| When | What Home Assistant can tell you |
+|---|---|
+| Phone connected, printer apparently idle | **Last printer reading** shows when HA last heard from the printer. **Operating state** and **Fault detected** may briefly show the previous sample, then become **Unavailable** when freshness expires. HA cannot tell from silence alone whether the phone is connected, the printer is off, or it is out of range. |
+| Phone printing | The last confirmed counters and job details remain visible. HA can miss the start, every color pass, the current copy, and a paper or ribbon fault that clears before the next read. |
+| Phone releases the connection | Once the printer advertises again and a read succeeds, live status returns. HA compares counters and can report several successes or failures in one **Print activity** event. Its timestamp is when HA observed the increase. The newest readable job record supplies timings; the sequence of missed live states cannot be reconstructed. |
+
+Docking the phone did not provide a second monitoring path. In the docked test the app required Bluetooth to connect, and the monitor missed the live passes of a completed print. [Bluetooth test observations and protocol details](docs/protocol.md#monitoring-during-an-app-connection).
 
 For example, one recorded print increased **Successful prints** and **Bluetooth prints** by one. Its job record reported **972,047 bytes**, **63 seconds** of image transfer and **75 seconds** of mechanical printing. Those are two separate printer measurements. Time spent selecting or preparing a photo in the app is outside their scope. [See the captured packet and how to read it](docs/protocol.md#worked-example).
 
