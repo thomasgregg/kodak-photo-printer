@@ -11,8 +11,6 @@
 
 I built this Home Assistant integration to monitor the **Kodak Dock Plus PD460** through a local Bluetooth adapter or an active ESPHome Bluetooth proxy. See how many prints succeeded, catch a reported paper or ribbon fault, and compare the time spent transferring a photo with the time the printer spent producing it. Monitoring runs locally. The Kodak app handles photo selection and printing.
 
-[![Open in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=thomasgregg&repository=kodak-photo-printer&category=integration)
-
 ## What you see on the device page
 
 ![Home Assistant Sensors and Activity panels for a Kodak PD460 showing Idle, four successful prints, and zero failed prints](docs/images/device-page.png)
@@ -45,7 +43,9 @@ For example, one recorded print increased **Successful prints** and **Bluetooth 
 
 **Requirements:** Kodak Dock Plus PD460, Home Assistant with Bluetooth configured, and either a supported local adapter or a proxy capable of **active Bluetooth connections**. Firmware **26.26** and Home Assistant Core **2026.12.0** were tested together. The release declares Core **2026.9.4** as its minimum. Other Kodak models have not been validated.
 
-1. Open the **Marketplace** button above, select your Home Assistant instance and download **Kodak Photo Printer**. If your instance has no Marketplace, use the manual instructions below.
+[![Open in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=thomasgregg&repository=kodak-photo-printer&category=integration)
+
+1. Click the **Marketplace** button above, select your Home Assistant instance and download **Kodak Photo Printer**. If your instance has no Marketplace, use the manual instructions below.
 2. **Restart Home Assistant Core** to load the custom integration.
 3. Power on the printer, place it within reach of the adapter or proxy, and disconnect the Kodak app for the initial setup.
 4. Open **Settings → Devices & services**. When HA receives a connectable advertisement named `Kodak Instant-…`, it offers the printer under **Discovered**. Select **Configure** and confirm. HA connects briefly, reads status and identity, and checks for model **PD460** before creating the device. Alternatively, choose **Add integration → Kodak Photo Printer** and select a printer HA has already seen. You do not need to enter its MAC address or pair it in the host operating system.
