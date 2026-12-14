@@ -13,8 +13,6 @@ I built this Home Assistant integration to monitor the **Kodak Dock Plus PD460**
 
 [![Open in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=thomasgregg&repository=kodak-photo-printer&category=integration)
 
-**Marketplace status:** Installation by direct link is available now. Inclusion in the searchable public catalog is **awaiting approval**. [Follow the catalog submission](https://github.com/hacs/default/pull/15769).
-
 ## What you see on the device page
 
 ![Home Assistant Sensors and Activity panels for a Kodak PD460 showing Idle, four successful prints, and zero failed prints](docs/images/device-page.png)
